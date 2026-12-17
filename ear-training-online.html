@@ -69,7 +69,43 @@
       </ul>
     </div>
 
-    <h2>Кому подойдут упражнения</h2>
+    <section id="ear-test" style="background:#fff9f0;color:#402433;padding:1.3rem;border-radius:18px;margin:2rem 0"><h2>Выше, ниже или так же?</h2><p>Пять пар звуков. Включите звук на комфортной громкости и сравните вторую ноту с первой. Микрофон не нужен.</p>
+<style>#ear-test button,#ear-test a{display:inline-block;border:1px solid #69324b;background:white;color:#622942;padding:12px 16px;border-radius:24px;font:inherit;cursor:pointer;margin:4px}#ear-test button:first-of-type{background:#622942;color:white}#ear-test button:disabled{opacity:.55}#ear-test [hidden]{display:none}</style>
+<button id="listen">Послушать пару</button><div id="pitch" hidden><button>Выше</button><button>Ниже</button><button>Так же</button></div><p id="feedback" role="status"></p><div id="nextStep" hidden><a id="choice"></a><button id="again">Пройти ещё раз</button></div><noscript>Для воспроизведения включите JavaScript.</noscript></section>
+<script>
+(()=>{
+const [play,options,msg,end,link,reset]=['listen','pitch','feedback','nextStep','choice','again'].map(x=>document.getElementById(x))
+let audio,i=0,score=0,base,step,serial=0
+function pair(){base=220*2**(Math.floor(Math.random()*9)/12);step=[7,-5,0,2,-1][i]*(Math.random()<.5?-1:1)}
+pair()
+play.onclick=async()=>{
+try{
+audio=audio||new (window.AudioContext||window.webkitAudioContext)()
+play.disabled=true;options.hidden=true
+await audio.resume()
+let n=++serial
+;[base,base*2**(step/12)].forEach((freq,k)=>{
+const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+.05+k*.74
+o.frequency.value=freq;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.13,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.6)
+o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.62)
+if(k)o.onended=()=>{if(serial===n){play.disabled=false;options.hidden=false;options.firstElementChild.focus()}}
+})
+msg.textContent='Пара '+(i+1)+' из 5. Как звучит вторая нота?';play.textContent='Послушать ещё раз'
+}catch(e){msg.textContent='Не удалось включить звук. Откройте страницу в Safari или Chrome и попробуйте снова.';play.disabled=false}
+}
+Array.from(options.children).forEach((btn,j)=>btn.onclick=()=>{
+if(options.hidden)return
+const answer=step>0?0:step<0?1:2
+score+=Number(j===answer);i++;options.hidden=true
+msg.textContent=(j===answer?'Верно! ':'')+'Вторая нота звучала '+options.children[answer].textContent.toLowerCase()+'. '
+if(i<5){pair();play.textContent='Следующая пара';play.focus();return}
+play.hidden=true;end.hidden=false
+msg.textContent+='У вас '+score+' из 5. Это упражнение только на высоту звука. '+(score>=4?'Попробуйте теперь различать расстояния между нотами.':'Попробуйте повторять каждую пару голосом. На сольфеджио мы разберём такие переходы вместе.')
+link.href=score>=4?'/intervaly.html':'/solfeggio-online.html';link.textContent=score>=4?'Посмотреть курс по интервалам':'Посмотреть расписание группы';link.focus()
+})
+reset.onclick=()=>{i=score=0;pair();play.hidden=false;end.hidden=true;play.textContent='Послушать пару';msg.textContent='';play.focus()}
+})()
+</script><p><a href="/solfeggio-online.html">Сольфеджио по четвергам в 11:30 по Израилю</a> · 320 ₪ за 4 занятия. <a href="https://wa.me/message/KQMCQYKAVSL7J1">Написать в WhatsApp</a></p><p><a href="https://t.me/happysingerbot">Курс по интервалам в Telegram</a> · 500 ₪</p><h2>Кому подойдут упражнения</h2>
     <p>Детям, взрослым, начинающим музыкантам и ученикам, которым полезна короткая самостоятельная практика между занятиями. Можно выбрать игру и уровень без регистрации.</p>
 
     <h2>Почему короткие упражнения удобны</h2>
@@ -81,7 +117,7 @@
     <div class="faq"><strong>Нужна регистрация?</strong><br>Нет. Профиль игрока и прогресс сохраняются только на используемом устройстве.</div>
     <div class="faq"><strong>Можно использовать между уроками?</strong><br>Да. Именно для короткой самостоятельной практики они и созданы.</div>
 
-    <section class="related">
+    <section class="related"><h2>Занятия с Марией</h2><div class="related-links"><a href="/solfeggio-online.html">Сольфеджио онлайн для взрослых с нуля</a><a href="/intervaly.html">Курс по интервалам для развития музыкального слуха</a><a href="/vocal-nahariya.html">Уроки вокала в Нагарии для взрослых</a><a href="/emotions-in-song.html">«Эмоции в песню» — музыкальный мастер-класс в Израиле</a><a href="/method.html">Авторский метод Марии Красиловой</a><a href="/vocal-haifa.html">Уроки вокала в Хайфе</a><a href="/bespoke-music-gift.html">Песня в подарок</a><a href="/golos-bez-straha.html">Интенсив «Разреши себе звучать»</a></div></section><section class="related">
       <h2>Продолжить</h2>
       <div class="related-links">
         <a href="/games">Играть</a>
