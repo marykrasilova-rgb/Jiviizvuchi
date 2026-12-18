@@ -100,7 +100,7 @@ const href=slug=>base+'/'+slug+'?utm_source='+encodeURIComponent(source);
 document.querySelectorAll('[data-studio]').forEach(a=>a.href=href(a.dataset.studio));
 fetch(base+'/catalog',{credentials:'omit',cache:'no-store'}).then(r=>r.json()).then(({offers,wa})=>{
 if(document.documentElement.lang&&!document.documentElement.lang.startsWith('ru'))return;
-const cards=[...document.querySelectorAll('#programs article')],results=document.querySelectorAll('.mkResult');
+const cards=[...document.querySelectorAll('#people article')],results=document.querySelectorAll('.mkResult');
 const titles=['Разреши себе звучать','Вокал и импровизация','Курс по интервалам','Персональная песня','Эмоции в песню','Сольфеджио для взрослых','Живи и звучи'];
 function connect(el,a,summary){
 if(!el)return;
