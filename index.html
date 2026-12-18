@@ -108,8 +108,9 @@ const link=document.createElement('a');link.className='btn light';link.href=href
 link.textContent=a.status==='Запись закрыта'?'Условия программы':a.seats==='0'||a.status==='Лист ожидания'?'Лист ожидания':'Оставить заявку';
 const group=el.querySelector('.cta')||el;
 group.append(link);
+if(a.pay&&a.status==='Открыта запись'&&a.seats!=='0'){const pay=document.createElement('a');pay.className='btn primary';pay.href=a.pay;pay.textContent='Оплатить';group.append(pay)}
 el.querySelectorAll('a[href^="https://wa.me/"]').forEach(w=>{w.href=a.whatsapp||wa;if(a.status!=='Открыта запись'||a.seats==='0')w.textContent='Задать вопрос'});
-if(summary)summary.textContent=[a.format,a.place,a.price.replaceAll('\n',' · '),a.start&&a.start.split('-').reverse().join('.'),a.date,a.seats!==''&&'Свободных мест — '+a.seats,a.seats==='0'&&a.status!=='Запись закрыта'?'Лист ожидания':a.status].filter(Boolean).join(' · ');
+if(summary)summary.textContent=[el.classList.contains('mkResult')?a.format:'',a.format.includes(a.place)&&el.querySelector('.kicker')?.textContent===a.format||el.classList.contains('mkResult')&&a.format.includes(a.place)?'':a.place,a.price.replaceAll('\n',' · '),a.start&&a.start.split('-').reverse().join('.'),a.date,a.seats!==''&&'Свободных мест — '+a.seats,a.seats==='0'&&a.status!=='Запись закрыта'?'Лист ожидания':a.status].filter(Boolean).join(' · ');
 }
 offers.forEach((a,i)=>{
 if(i<6)connect(results[i],a,results[i]?.querySelector('strong'));
@@ -121,6 +122,7 @@ if(i===6){const desc=document.createElement('p');desc.textContent='Пробуе�
 if([1,2,5,6].includes(i))card.querySelector('.kicker').textContent=a.format;
 card.querySelector('p').textContent=card.querySelector('p').textContent.replace(' Дата старта по запросу.','').replace(' Дату и стоимость уточняйте в WhatsApp.','');
 connect(card,a,price);
+if(i===0)document.querySelectorAll('article').forEach(other=>{if(other.querySelector('h3')?.textContent.includes('Голос без страха')){const rate=other.querySelector('.price');if(rate)rate.textContent=a.price.replaceAll('\n',' · ')}});
 });
 }).catch(()=>{});
 })();</script></body></html>
