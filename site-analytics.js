@@ -133,6 +133,8 @@
   }
 
   document.addEventListener('click', function (event) {
+    const music=event.target.closest('[data-music]');
+    if(music)track('music_activity',{action:music.dataset.music,source_page:path});
     const gameButton = event.target.closest('[data-open]');
     if (gameButton && (path === '/games' || path === '/games.html')) {
       track('game_start', {
@@ -168,6 +170,9 @@
     }
   }, { capture: true });
 
+  document.addEventListener('musicdone',function(e){
+    if(e.target.id==='trainer'||e.target.id==='echo-game')track('music_complete',{activity:e.target.id,source_page:path});
+  });
   const consent = getConsent();
   if (consent === 'granted') {
     grantAnalytics(true);
