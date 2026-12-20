@@ -141,7 +141,7 @@ function sound(notes,i){
  ctx ||= new (window.AudioContext||window.webkitAudioContext)();
  const fail=()=>{$('output').textContent=document.documentElement.lang==='en'?'Enable sound and try again.':'Включите звук и попробуйте ещё раз.'};
  if(ctx.state!=='running')ctx.resume().catch(fail);
- for(const [n,time,len] of notes){
+ for(let [n,time,len] of notes){
  const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+.04+time;
  o.type=i===1?"triangle":"sine";o.frequency.value=440*2**((n-69)/12);if(i===2){o.frequency.setValueAtTime(570,t);o.frequency.exponentialRampToValueAtTime(230,t+.056);len=.17}g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.17,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+len+.02);nodes.push(o)
  }
